@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nítido para Android</title>
+<meta name="description" content="Nítido encuentra duplicados, temporales, instaladores y carpetas vacías en tu teléfono Android. Tú decides qué se borra.">
+<meta name="theme-color" content="#0C0D10">
+<meta property="og:title" content="Nítido para Android">
+<meta property="og:description" content="Encuentra lo que sobra en tu teléfono. Tú decides qué se borra.">
+<meta property="og:url" content="https://nitido.ridzer.co/">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<nav aria-label="Principal">
+  <a class="brand" href="#inicio"><img src="icono.svg" alt="" width="36" height="36">Nítido</a>
+  <div class="links"><a href="#revisar">Revisar</a><a href="#copias">Duplicados</a><a href="#cache">Caché</a><a href="#limites">Límites</a></div>
+</nav>
+
+<main id="contenido">
+  <div class="demo" id="inicio">
+    <header class="hero">
+      <h1>Borra lo que <em>sobra.</em></h1>
+      <p class="lead">Nítido encuentra copias, temporales e instaladores olvidados en tu teléfono. Te dice por qué sobra cada uno y tú decides qué se va.</p>
+      <p class="soon">Muy pronto para Android 8 o superior</p>
+    </header>
+
+    <section class="stage" id="demo" aria-label="Demostración de una limpieza">
+      <div class="stick">
+        <canvas id="core" aria-hidden="true"></canvas>
+        <p class="amount" id="amount">1,1 GB</p>
+        <p class="status" id="status" role="status">listos para borrar en 7 elementos.</p>
+        <button class="big" id="clean" type="button">Limpiar</button>
+        <p class="note">Es un ejemplo. Aquí no se borra nada tuyo.</p>
+      </div>
+    </section>
+
+    <section class="review" id="revisar">
+      <h2>Tú decides qué se va</h2>
+      <p class="text">Prueba a marcar y desmarcar. Nítido solo marca por ti lo que puedes borrar sin perder nada.</p>
+      <div id="groups"></div>
+      <div class="bar"><button class="big" id="cleanBar" type="button">Limpiar 1,1 GB</button></div>
+    </section>
+  </div>
+
+  <section class="copies" id="copias">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Una copia es una copia solo si todo coincide</h2>
+        <p class="text">El nombre no cuenta. Nítido compara el tamaño, después el inicio y al final el archivo completo. Si algo cambia, lo deja en paz.</p>
+      </div>
+      <table>
+        <caption class="hidden">Cómo compara Nítido cuatro fotos con la original</caption>
+        <thead><tr><th scope="col">Archivo</th><th scope="col">Tamaño</th><th scope="col">Inicio</th><th scope="col">Completo</th></tr></thead>
+        <tbody>
+          <tr class="keep"><th scope="row">IMG_2041.jpg<small>DCIM/Camera</small></th><td colspan="3">Se queda</td></tr>
+          <tr class="go"><th scope="row">IMG_2041(1).jpg<small>Download</small></th><td>Igual</td><td>Igual</td><td>Igual</td></tr>
+          <tr><th scope="row">IMG_2041_edit.jpg<small>Pictures</small></th><td>Igual</td><td>Igual</td><td class="no">Distinto</td></tr>
+          <tr><th scope="row">IMG_2042.jpg<small>DCIM/Camera</small></th><td>Igual</td><td class="no">Distinto</td><td></td></tr>
+          <tr><th scope="row">IMG_2043.jpg<small>DCIM/Camera</small></th><td class="no">Distinto</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="after">Siempre queda una. Entre la cámara y Descargas, se conserva la de la cámara.</p>
+    </div>
+  </section>
+
+  <section class="cache wrap" id="cache">
+    <div class="apps" aria-label="Ejemplo de apps ordenadas por caché">
+      <div style="--s:1"><b>Navegador</b><span>812 MB</span></div>
+      <div style="--s:.79"><b>Música</b><span>640 MB</span></div>
+      <div style="--s:.48"><b>Mapas</b><span>388 MB</span></div>
+      <div style="--s:.15"><b>Fotos</b><span>120 MB</span></div>
+    </div>
+    <div class="intro">
+      <h2>Mira qué apps guardan más caché</h2>
+      <p class="text">Android no deja que una app vacíe toda la caché de las demás. Nítido las ordena de mayor a menor y te abre los ajustes de cada una para que la borres tú.</p>
+      <p class="text">Desde Android 11 también puede pedirle al sistema que vacíe una parte de una vez.</p>
+    </div>
+  </section>
+
+  <section class="limits wrap" id="limites">
+    <h2>Lo que Nítido no hace</h2>
+    <dl>
+      <div><dt>No borra sin preguntar</dt><dd>Confirmas cada limpieza. Justo antes de borrar, vuelve a comprobar cada archivo. Si cambió, no lo toca.</dd></div>
+      <div><dt>No deshace</dt><dd>Lo que borras no pasa por la papelera. Por eso puedes revisar todo uno por uno.</dd></div>
+      <div><dt>No marca tus archivos grandes</dt><dd>Te enseña los que pasan de 100 MB, pero elegirlos es cosa tuya.</dd></div>
+      <div><dt>No promete un teléfono más rápido</dt><dd>Te muestra la memoria libre y nada más. Android la administra solo.</dd></div>
+      <div><dt>No sube tus archivos</dt><dd>El análisis se hace en tu teléfono. La app lleva anuncios y para eso usa internet.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="close">Que quede nítido.</p>
+  <p class="soon">Muy pronto para Android 8 o superior</p>
+</footer>
+
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h3 id="confirmTitle"></h3>
+  <p id="confirmText"></p>
+  <form method="dialog"><button value="no">Cancelar</button><button value="yes" class="danger">Borrar</button></form>
+</dialog>
+
+<script src="core.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
